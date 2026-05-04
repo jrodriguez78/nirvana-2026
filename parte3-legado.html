@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Legado — Nirvana 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@200;400;700&family=Permanent+Marker&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:    #0a0a08;
+      --paper:  #f0ebe0;
+      --rust:   #8b3a1a;
+      --acid:   #c8d400;
+      --ash:    #3a3a35;
+      --smudge: #1e1e18;
+      --blood:  #5c0a0a;
+      --muted:  rgba(240,235,224,0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--paper); font-family: 'Special Elite', cursive; overflow-x: hidden; cursor: crosshair; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"); opacity: 0.18; mix-blend-mode: multiply; }
+
+    /* NAV */
+    nav.topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 3rem; background: linear-gradient(to bottom, rgba(10,10,8,0.97), transparent); }
+    .nav-logo { font-family: 'Permanent Marker', cursive; font-size: 1.1rem; color: var(--paper); text-decoration: none; text-shadow: 2px 2px 0 var(--blood); }
+    .nav-parts { display: flex; gap: 2rem; list-style: none; }
+    .nav-parts a { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .62rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.38); text-decoration: none; transition: color .2s; }
+    .nav-parts a:hover, .nav-parts a.active { color: var(--acid); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+    .hero-bg-line { font-family: 'Permanent Marker', cursive; font-size: clamp(5rem,16vw,12rem); line-height: .88; color: transparent; white-space: nowrap; -webkit-text-stroke: 1px rgba(240,235,224,.03); animation: bgDrift 60s linear infinite; }
+    .hero-bg-line:nth-child(2) { animation-direction: reverse; -webkit-text-stroke-color: rgba(139,58,26,.05); animation-duration: 80s; }
+    @keyframes bgDrift { from{transform:translateX(0);}to{transform:translateX(-50%);} }
+
+    /* Logo/Smiley IA en hero */
+    .hero-smiley { position: absolute; right: clamp(1rem,8vw,8rem); top: 50%; transform: translateY(-50%); width: clamp(200px,28vw,360px); opacity: .12; pointer-events: none; z-index: 1; }
+    @media (max-width:768px) { .hero-smiley { display: none; } }
+
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 800px; }
+    .hero-kicker { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .7em; text-transform: uppercase; color: var(--rust); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp .8s .3s forwards; }
+    .hero-h1 { font-family: 'Permanent Marker', cursive; font-size: clamp(3rem,11vw,9rem); line-height: .88; color: var(--paper); text-shadow: 5px 5px 0 var(--blood), -2px -2px 0 var(--ash); opacity: 0; animation: glitchIn .9s .6s forwards; }
+    .hero-h1 em { display: block; font-style: normal; color: var(--rust); font-size: .5em; }
+    .hero-sub { max-width: 560px; margin: 2rem auto 0; font-size: clamp(.88rem,1.8vw,1.05rem); line-height: 1.9; color: var(--muted); opacity: 0; animation: fadeUp .8s 1.2s forwards; }
+    .hero-sub strong { color: var(--acid); }
+    .scroll-cue { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .4rem; opacity: 0; animation: fadeUp .8s 2s forwards; z-index: 2; }
+    .scroll-cue span { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.22); }
+    .scroll-line { width: 1px; height: 52px; background: linear-gradient(to bottom, var(--rust), transparent); animation: pulse 2s ease-in-out infinite; }
+
+    /* SECCIÓN GENÉRICA */
+    .section { padding: 6rem clamp(1.5rem,6vw,7rem); }
+    .section.dark { background: var(--smudge); }
+    .section.ink  { background: var(--ink); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .sec-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .62rem; letter-spacing: .6em; text-transform: uppercase; color: var(--acid); margin-bottom: .8rem; }
+    .sec-title { font-family: 'Permanent Marker', cursive; font-size: clamp(2rem,5vw,3.8rem); line-height: .95; color: var(--paper); margin-bottom: 2rem; }
+    .prose p { font-size: clamp(.86rem,1.5vw,1rem); line-height: 1.95; color: var(--muted); margin-bottom: 1.3rem; }
+    .prose p strong { color: var(--paper); }
+    .pull-quote { border-left: 3px solid var(--rust); padding-left: 1.5rem; margin: 2rem 0; font-family: 'Permanent Marker', cursive; font-size: clamp(1rem,2.5vw,1.3rem); color: var(--paper); line-height: 1.5; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════════════════
+       SECCIÓN UCRONÍA 2026
+    ══════════════════════════════════════════ */
+    #ucronia { background: var(--smudge); padding: 6rem clamp(1.5rem,6vw,7rem); }
+    .ucronia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    @media (max-width:760px) { .ucronia-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    /* Retrato Kurt envejecido */
+    .kurt-2026-frame { position: relative; }
+    .kurt-2026-frame svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+    .portrait-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .6rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.28); text-align: center; margin-top: 1rem; }
+    .midjourney-tag { display: inline-flex; align-items: center; gap: .4rem; font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .55rem; letter-spacing: .35em; text-transform: uppercase; color: var(--acid); border: 1px solid rgba(200,212,0,.25); padding: .35rem .8rem; margin-top: .6rem; }
+
+    /* Datos especulativos */
+    .spec-data { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(240,235,224,.05); margin-top: 2.5rem; }
+    .spec-item { background: var(--ink); padding: 1.2rem 1.4rem; }
+    .spec-key { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .52rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.28); margin-bottom: .3rem; }
+    .spec-val { font-family: 'Special Elite', cursive; font-size: .88rem; color: var(--paper); line-height: 1.5; }
+
+    /* ══════════════════════════════════════════
+       GALERÍA MASONRY — Retratos banda 2026
+    ══════════════════════════════════════════ */
+    #galeria { background: var(--ink); padding: 6rem clamp(1.5rem,6vw,7rem); }
+    .galeria-header { text-align: center; margin-bottom: 4rem; }
+
+    /* Grid masonry CSS puro */
+    .masonry-grid {
+      columns: 3; column-gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    @media (max-width:900px) { .masonry-grid { columns: 2; } }
+    @media (max-width:560px) { .masonry-grid { columns: 1; } }
+
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 1.5rem;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(240,235,224,.07);
+      cursor: pointer;
+      transition: border-color .3s ease, transform .3s ease;
+    }
+    .masonry-item:hover { border-color: rgba(139,58,26,.5); transform: translateY(-3px); }
+    .masonry-item svg { width: 100%; height: auto; display: block; }
+
+    /* overlay info al hover */
+    .mi-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,8,.92) 0%, transparent 50%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.2rem 1.4rem;
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .masonry-item:hover .mi-overlay { opacity: 1; }
+    .mi-tag { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .52rem; letter-spacing: .4em; text-transform: uppercase; color: var(--acid); margin-bottom: .3rem; }
+    .mi-title { font-family: 'Permanent Marker', cursive; font-size: clamp(.9rem,2vw,1.2rem); color: var(--paper); line-height: 1.1; }
+    .mi-tool { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .5rem; letter-spacing: .35em; text-transform: uppercase; color: rgba(240,235,224,.4); margin-top: .3rem; }
+
+    /* Esquina torn */
+    .masonry-item::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 20px 20px 0; border-color: transparent var(--ink) transparent transparent; }
+
+    /* Lightbox sencillo */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,.92); align-items: center; justify-content: center; padding: 2rem; }
+    .lightbox.open { display: flex; }
+    .lb-inner { position: relative; max-width: 700px; width: 100%; }
+    .lb-inner svg { width: 100%; height: auto; display: block; }
+    .lb-close { position: absolute; top: -2.5rem; right: 0; background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; transition: color .2s; }
+    .lb-close:hover { color: var(--paper); }
+    .lb-caption { margin-top: 1rem; text-align: center; }
+    .lb-caption p { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .65rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.4); }
+    .lb-caption strong { color: var(--acid); display: block; font-family: 'Permanent Marker', cursive; font-size: 1.1rem; margin-bottom: .4rem; letter-spacing: 0; }
+
+    /* ══════════════════════════════════════════
+       PIPELINE INFOGRÁFICO — horizontal clicable
+    ══════════════════════════════════════════ */
+    #pipeline { background: var(--smudge); padding: 6rem clamp(1.5rem,6vw,7rem); }
+    .pipeline-header { text-align: center; margin-bottom: 4rem; }
+
+    .pipeline-flow {
+      display: flex; align-items: flex-start; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .pipe-node {
+      display: flex; flex-direction: column; align-items: center;
+      flex: 1; min-width: 130px; max-width: 180px;
+      cursor: pointer; position: relative;
+    }
+    .pipe-node:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -14px; top: 28px;
+      font-size: 1rem; color: rgba(139,58,26,.5);
+      font-family: 'Oswald', sans-serif;
+    }
+    @media (max-width:700px) { .pipe-node:not(:last-child)::after { display: none; } .pipeline-flow { gap: 1rem; } }
+
+    .pn-icon {
+      width: 56px; height: 56px;
+      border: 1.5px solid rgba(139,58,26,.4);
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Permanent Marker', cursive; font-size: 1.2rem;
+      color: var(--rust); margin-bottom: .8rem;
+      transition: background .25s, border-color .25s, transform .2s;
+    }
+    .pipe-node:hover .pn-icon, .pipe-node.active .pn-icon { background: var(--rust); color: var(--paper); border-color: var(--rust); transform: scale(1.08); }
+
+    .pn-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .55rem; letter-spacing: .35em; text-transform: uppercase; color: var(--acid); margin-bottom: .25rem; text-align: center; }
+    .pn-name { font-family: 'Special Elite', cursive; font-size: .82rem; color: var(--paper); text-align: center; line-height: 1.3; }
+
+    /* Panel de detalle del nodo */
+    .pipeline-detail {
+      max-width: 700px; margin: 3rem auto 0;
+      background: var(--ink); border: 1px solid rgba(139,58,26,.35);
+      padding: 2rem 2.5rem; display: none;
+    }
+    .pipeline-detail.open { display: block; }
+    .pd-phase { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .55rem; letter-spacing: .5em; text-transform: uppercase; color: var(--acid); margin-bottom: .5rem; }
+    .pd-tool { font-family: 'Permanent Marker', cursive; font-size: 1.4rem; color: var(--paper); margin-bottom: .8rem; text-shadow: 2px 2px 0 var(--blood); }
+    .pd-desc { font-size: clamp(.85rem,1.4vw,.98rem); color: var(--muted); line-height: 1.85; }
+    .pd-desc strong { color: var(--paper); }
+    .pd-output { margin-top: 1rem; padding: .8rem 1rem; border-left: 2px solid var(--rust); font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .62rem; letter-spacing: .2em; color: rgba(240,235,224,.5); }
+
+    /* ══════════════════════════════════════════
+       CIERRE ÉTICO
+    ══════════════════════════════════════════ */
+    #etica-final { background: var(--blood); padding: 7rem clamp(1.5rem,6vw,7rem); position: relative; overflow: hidden; }
+    #etica-final::before { content: '27'; position: absolute; left: -2%; bottom: -5%; font-family: 'Permanent Marker', cursive; font-size: clamp(12rem,30vw,22rem); color: transparent; -webkit-text-stroke: 1px rgba(240,235,224,.04); pointer-events: none; line-height: 1; }
+    .etica-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; max-width: 1100px; margin: 0 auto; align-items: start; }
+    @media (max-width:760px) { .etica-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .etica-text .sec-label { color: rgba(240,235,224,.5); }
+    .etica-text p { font-size: clamp(.86rem,1.5vw,1rem); line-height: 1.95; color: rgba(240,235,224,.65); margin-bottom: 1.2rem; }
+    .etica-text p strong { color: var(--paper); }
+
+    /* Citas del debate */
+    .debate-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .debate-card { background: rgba(0,0,0,.35); border-left: 3px solid rgba(240,235,224,.2); padding: 1.2rem 1.5rem; }
+    .debate-card.pro { border-color: var(--acid); }
+    .debate-card.con { border-color: var(--rust); }
+    .dc-stance { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .55rem; letter-spacing: .4em; text-transform: uppercase; margin-bottom: .4rem; }
+    .debate-card.pro .dc-stance { color: var(--acid); }
+    .debate-card.con .dc-stance { color: var(--rust); }
+    .dc-text { font-family: 'Special Elite', cursive; font-size: .88rem; color: rgba(240,235,224,.7); line-height: 1.7; }
+
+    /* Disclaimer final */
+    .final-disclaimer { max-width: 1100px; margin: 4rem auto 0; padding: 2rem 2.5rem; border: 1px solid rgba(240,235,224,.15); background: rgba(0,0,0,.4); font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .05em; line-height: 1.9; color: rgba(240,235,224,.45); }
+    .final-disclaimer strong { color: rgba(240,235,224,.8); }
+
+    /* ══════════════════════════════════════════
+       CIERRE FINAL — COVER ÁLBUM + NAV
+    ══════════════════════════════════════════ */
+    #fin { background: var(--ink); padding: 8rem clamp(1.5rem,6vw,7rem); text-align: center; position: relative; overflow: hidden; }
+    #fin::before { content: 'FIN'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: 'Permanent Marker', cursive; font-size: clamp(8rem,25vw,20rem); color: transparent; -webkit-text-stroke: 1px rgba(240,235,224,.02); white-space: nowrap; pointer-events: none; }
+
+    .cover-album { max-width: 320px; margin: 0 auto 4rem; position: relative; z-index: 2; }
+    .cover-album svg { width: 100%; height: auto; display: block; }
+    .cover-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.25); text-align: center; margin-top: .8rem; }
+
+    .nav-btns { position: relative; z-index: 2; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .nav-btn { display: inline-flex; align-items: center; gap: .8rem; padding: 1rem 2.5rem; border: 1px solid rgba(240,235,224,.14); background: transparent; font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .5em; text-transform: uppercase; color: var(--paper); text-decoration: none; transition: background .25s, border-color .25s; }
+    .nav-btn:hover { background: var(--rust); border-color: var(--rust); }
+    .nav-btn.primary { border-color: var(--rust); }
+
+    /* FOOTER */
+    footer { background: var(--smudge); text-align: center; padding: 3rem; border-top: 1px solid rgba(240,235,224,.05); }
+    footer p { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.18); margin-bottom: .4rem; }
+
+    /* ANIMS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;} }
+    @keyframes glitchIn { 0%{opacity:0;transform:skewX(-6deg) translateX(-12px);}30%{opacity:1;transform:skewX(2deg) translateX(4px);}60%{transform:skewX(-1deg) translateX(-2px);}100%{opacity:1;transform:none;} }
+    @keyframes pulse { 0%,100%{opacity:.3;}50%{opacity:1;} }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="nav-logo" href="#">Kurt Cobain</a>
+  <ul class="nav-parts">
+    <li><a href="index.html">I · Historia</a></li>
+    <li><a href="parte2-musica.html">II · Música</a></li>
+    <li><a href="parte3-legado.html" class="active">III · Legado</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-line">NIRVANA 2026&nbsp;&nbsp;&nbsp;EL LEGADO&nbsp;&nbsp;&nbsp;NIRVANA 2026&nbsp;&nbsp;&nbsp;EL LEGADO&nbsp;&nbsp;&nbsp;</div>
+    <div class="hero-bg-line">ARQUEOLOGÍA DIGITAL&nbsp;&nbsp;&nbsp;KURT COBAIN 57&nbsp;&nbsp;&nbsp;ARQUEOLOGÍA DIGITAL&nbsp;&nbsp;&nbsp;KURT COBAIN 57&nbsp;&nbsp;&nbsp;</div>
+    <div class="hero-bg-line">NIRVANA 2026&nbsp;&nbsp;&nbsp;EL LEGADO&nbsp;&nbsp;&nbsp;NIRVANA 2026&nbsp;&nbsp;&nbsp;EL LEGADO&nbsp;&nbsp;&nbsp;</div>
+  </div>
+
+
+  <div class="hero-content">
+    <p class="hero-kicker">Parte III · Visión especulativa</p>
+    <h1 class="hero-h1">El Legado<br/><em>Nirvana en 2026</em></h1>
+    <p class="hero-sub">Si Cobain hubiera sobrevivido, hoy tendría <strong>57 años</strong>. ¿Qué aspecto tendría la banda? ¿Qué música haría? La IA lo imagina.</p>
+  </div>
+  <div class="scroll-cue"><span>Imagina</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- UCRONÍA 2026 -->
+<section id="ucronia">
+  <div class="ucronia-grid">
+    <div class="kurt-2026-frame reveal">
+        <figure class="tm-pic" style="display: flex; justify-content: center; align-items: center; width: 380px; height: 460px; background: var(--smudge); border: 1px solid var(--ash); overflow: hidden; margin: 0 auto; ">
+            <img src="kurt_2026.jpg"
+                 alt="Ucronía Visual: Kurt Cobain en 2026"
+                 style="width: 380px; height: 460px; object-fit: cover; border: 4px solid var(--paper);">
+        </figure>
+      <p class="portrait-label">Kurt Cobain · Aberdeen, WA · 2026</p>
+      <div style="text-align:center"><span class="midjourney-tag">Generado con Leonardo</span></div>
+    </div>
+
+    <div class="prose reveal" style="transition-delay:.2s">
+      <p class="sec-label">Visión especulativa · 4.2.3</p>
+      <h2 class="sec-title">Nirvana<br/>en 2026</h2>
+      <p>Si Cobain hubiera sobrevivido, hoy tendría <strong>57 años</strong>. La investigación con Gemini Deep Research permite trazar una posible evolución: un artista que probablemente habría continuado explorando el terreno acústico que asomaba en el Unplugged, influenciado por el folk de Nick Drake y la experimentación de PJ Harvey.</p>
+      <p>La escena musical de 2026 es radicalmente distinta a la de 1994. El streaming ha fragmentado los géneros, el álbum como formato ha perdido peso y la autenticidad que Nirvana encarnaba es ahora un valor de mercado más. <strong>¿Habría sabido navegar Cobain ese mundo?</strong> ¿O habría elegido, como siempre, el camino más difícil?</p>
+      <blockquote class="pull-quote">"La IA puede imaginar su cara con 57 años. No puede imaginar su rabia."</blockquote>
+      <p>Dave Grohl lidera Foo Fighters. Krist Novoselic se ha dedicado a la política. Los tres juntos, en 2026, es la ucronía más improbable y a la vez más deseada por millones de seguidores en todo el mundo.</p>
+
+      <div class="spec-data">
+        <div class="spec-item"><p class="spec-key">Edad hipotética</p><p class="spec-val">57 años (nació el 20 Feb 1967)</p></div>
+        <div class="spec-item"><p class="spec-key">Herramienta visual</p><p class="spec-val">Leonardo ia · style Dynamic</p></div>
+        <div class="spec-item"><p class="spec-key">Investigación base</p><p class="spec-val">Gemini Deep Research · influencias post-1994</p></div>
+        <div class="spec-item"><p class="spec-key">Evolución musical IA</p><p class="spec-val">Folk oscuro + experimentación electrónica sutil</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA MASONRY -->
+<section id="galeria" class="section ink">
+  <div class="galeria-header reveal">
+    <p class="sec-label">Galería visual · Generado con Leonardo</p>
+    <h2 class="sec-title">La banda<br/>imaginada en 2026</h2>
+    <p style="max-width:580px;margin:.5rem auto 0;font-size:clamp(.82rem,1.5vw,.95rem);color:var(--muted);text-align:center;">Imágenes especulativas generadas con IA. No representan el aspecto real de los artistas.</p>
+  </div>
+
+  <div class="masonry-grid">
+
+    <!-- PORTADA del álbum -->
+    <div class="masonry-item reveal" onclick="openLightbox('lb0')">
+      <img src="portada-album.jpg" alt="El Álbum que Nunca Existió" style="width:100%;height:auto;display:block;filter:sepia(0.2) contrast(1.1);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Portada · Leonardo AI</p>
+        <p class="mi-title">El Álbum que Nunca Existió</p>
+        <p class="mi-tool">Prompt: grunge smiley face AI circuits album cover</p>
+      </div>
+    </div>
+
+    <!-- RETRATO KURT 2026 -->
+    <div class="masonry-item reveal" style="transition-delay:.1s" onclick="openLightbox('lb1')">
+      <img src="kurt_57.jpg" alt="Kurt Cobain en 2026" style="width:100%;height:auto;display:block;filter:grayscale(0.2) contrast(1.1);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Retrato · Leonardo AI · Age Progression</p>
+        <p class="mi-title">Kurt Cobain, 57 años</p>
+        <p class="mi-tool">Prompt: Kurt Cobain aged 57, grunge aesthetic, long grey hair, cardigan, 2026</p>
+      </div>
+    </div>
+
+    <!-- RETRATO KRIST 2026 -->
+    <div class="masonry-item reveal" style="transition-delay:.2s" onclick="openLightbox('lb2')">
+      <img src="krist_2026.jpg" alt="Krist Novoselic en 2026" style="width:100%;height:auto;display:block;filter:contrast(1.1) brightness(0.9);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Retrato · Leonardo AI · Age Progression</p>
+        <p class="mi-title">Krist Novoselic, 60 años</p>
+        <p class="mi-tool">Prompt: Aged Krist Novoselic, bushy grey beard, lumberjack style, grunge garage setting, 2026</p>
+      </div>
+    </div>
+
+    <!-- RETRATO DAVE GROHL 2026 -->
+    <div class="masonry-item reveal" style="transition-delay:.3s" onclick="openLightbox('lb3')">
+      <img src="dave_2026.jpg" alt="Dave Grohl en 2026" style="width:100%;height:auto;display:block;filter:contrast(1.1) brightness(0.9);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Retrato · Leonardo AI · Age Progression</p>
+        <p class="mi-title">Dave Grohl, 57 años</p>
+        <p class="mi-tool">Prompt: Shirtless Dave Grohl, sweat, crossed drumsticks, energetic rock icon, dark wavy hair, 2026</p>
+      </div>
+    </div>
+
+    <!-- ESCENARIO 2026 -->
+    <div class="masonry-item reveal" style="transition-delay:.15s" onclick="openLightbox('lb4')">
+      <img src="directo-2026.jpg" alt="Nirvana Live 2026" style="width:100%;height:auto;display:block;filter:contrast(1.1) brightness(0.85) sepia(0.1);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Escenario · Leonardo AI</p>
+        <p class="mi-title">Nirvana en directo, 2026</p>
+        <p class="mi-tool">Prompt: Nirvana 2026 speculative concert stage smoke lights grunge</p>
+      </div>
+    </div>
+
+    <!-- CINTA / CASSETTE -->
+    <div class="masonry-item reveal" style="transition-delay:.4s" onclick="openLightbox('lb5')">
+      <img src="cinta_nirvana_frontal.jpg" alt="Nirvana Master Tape 2026" style="width:100%;height:auto;display:block;filter:contrast(1.1) brightness(0.9);">
+      <div class="mi-overlay">
+        <p class="mi-tag">Arte conceptual · Leonardo AI</p>
+        <p class="mi-title">Cassette — El álbum que nunca existió</p>
+        <p class="mi-tool">Prompt: retro grunge cassette tape Nirvana speculative 2026 art</p>
+      </div>
+    </div>
+
+  </div><!-- /masonry-grid -->
+</section><!-- /galeria -->
+
+<!-- LIGHTBOXES — muestran las imágenes reales -->
+<div class="lightbox" id="lb0">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb0')">✕</button>
+    <img src="portada-album.jpg" alt="El Álbum que Nunca Existió" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>El Álbum que Nunca Existió</strong><p>Portada · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb1">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb1')">✕</button>
+    <img src="kurt_57.jpg" alt="Kurt Cobain, 57 años" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>Kurt Cobain, 57 años</strong><p>Age progression · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb2">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb2')">✕</button>
+    <img src="krist_2026.jpg" alt="Krist Novoselic, 60 años" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>Krist Novoselic, 60 años</strong><p>Age progression · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb3">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb3')">✕</button>
+    <img src="dave_2026.jpg" alt="Dave Grohl, 57 años" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>Dave Grohl, 57 años</strong><p>Age progression · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb4">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb4')">✕</button>
+    <img src="directo-2026.jpg" alt="Nirvana en directo, 2026" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>Nirvana en directo, 2026</strong><p>Escenario especulativo · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb5">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox('lb5')">✕</button>
+    <img src="cinta_nirvana_frontal.jpg" alt="Cassette — El álbum que nunca existió" style="width:100%;height:auto;display:block;">
+    <div class="lb-caption"><strong>Cassette — El álbum que nunca existió</strong><p>Arte conceptual · Generado con Leonardo AI</p></div>
+  </div>
+</div>
+
+<!-- PIPELINE INFOGRÁFICO -->
+<section id="pipeline" class="section dark">
+  <div class="pipeline-header reveal">
+    <p class="sec-label">Punto 7.5 · Pipeline de herramientas</p>
+    <h2 class="sec-title">Cómo se construyó<br/>el álbum</h2>
+    <p style="max-width:540px;margin:.5rem auto 0;font-size:clamp(.82rem,1.5vw,.95rem);color:var(--muted);text-align:center;">Haz clic en cada nodo para ver el detalle del proceso en esa fase.</p>
+  </div>
+
+  <div class="pipeline-flow reveal" style="transition-delay:.2s">
+    <div class="pipe-node" onclick="togglePipe(0)">
+      <div class="pn-icon">G</div>
+      <p class="pn-label">Fase 1</p>
+      <p class="pn-name">Gemini Deep Research</p>
+    </div>
+    <div class="pipe-node" onclick="togglePipe(1)">
+      <div class="pn-icon">C</div>
+      <p class="pn-label">Fase 2</p>
+      <p class="pn-name">Claude</p>
+    </div>
+    <div class="pipe-node" onclick="togglePipe(2)">
+      <div class="pn-icon">U</div>
+      <p class="pn-label">Fase 3</p>
+      <p class="pn-name">Suno</p>
+    </div>
+    <div class="pipe-node" onclick="togglePipe(3)">
+      <div class="pn-icon">M</div>
+      <p class="pn-label">Fase 4</p>
+      <p class="pn-name">Leonardo</p>
+    </div>
+    <div class="pipe-node" onclick="togglePipe(4)">
+      <div class="pn-icon">★</div>
+      <p class="pn-label">Output</p>
+      <p class="pn-name">Álbum final</p>
+    </div>
+  </div>
+
+  <div class="pipeline-detail" id="pipe-detail">
+    <p class="pd-phase" id="pd-phase"></p>
+    <p class="pd-tool" id="pd-tool"></p>
+    <p class="pd-desc" id="pd-desc"></p>
+    <p class="pd-output" id="pd-output"></p>
+  </div>
+</section>
+
+<!-- CIERRE ÉTICO -->
+<section id="etica-final">
+  <div class="etica-grid">
+    <div class="etica-text reveal">
+      <p class="sec-label">Reflexión final · 4.2.5</p>
+      <h2 class="sec-title">El debate<br/>que no tiene<br/>respuesta</h2>
+      <p>En 1994 no existían leyes sobre identidad digital post-mórtem porque nadie podía imaginar que una IA generaría música, letras e imágenes en nombre de un artista fallecido. <strong>El vacío legal persiste en 2026.</strong></p>
+      <p>La pregunta que este proyecto no puede —ni pretende— responder es la más importante: si Kurt Cobain hubiera podido elegir, ¿habría querido que una máquina siguiera componiendo en su nombre? La IA puede analizar su ADN creativo, pero no puede saber qué habría sentido al escuchar estas canciones.</p>
+      <p>El proyecto nace del respeto y de la curiosidad académica, no de la apropiación. Su única intención es explorar los límites de la IA generativa y abrir un debate que la industria musical tendrá que afrontar en los próximos años.</p>
+    </div>
+
+    <div class="debate-cards reveal" style="transition-delay:.2s">
+      <p class="sec-label" style="margin-bottom:1.2rem;color:rgba(240,235,224,.5);">Dos posiciones, un debate abierto</p>
+      <div class="debate-card pro">
+        <p class="dc-stance">A favor — Homenaje y conservación</p>
+        <p class="dc-text">La IA como herramienta de preservación cultural. Del mismo modo que se restauran pinturas o se completan sinfonías inacabadas, la arqueología digital permite imaginar un legado que la muerte interrumpió.</p>
+      </div>
+      <div class="debate-card con">
+        <p class="dc-stance">En contra — Consentimiento y autoría</p>
+        <p class="dc-text">Ningún artista firmó un contrato con el futuro. Cobain rechazó activamente ser convertido en un símbolo. Que la IA decida por él es exactamente el tipo de apropiación que habría despreciado.</p>
+      </div>
+      <div class="debate-card" style="border-color:rgba(240,235,224,.2);">
+        <p class="dc-stance" style="color:rgba(240,235,224,.5);">La tercera vía — Transparencia radical</p>
+        <p class="dc-text">Si la IA genera contenido inspirado en artistas fallecidos, la única posición ética sostenible es la transparencia total: declarar siempre el origen, no comercializar el resultado y situar la obra en un marco exclusivamente académico o experimental.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-disclaimer reveal">
+    <strong>Aviso legal y ético completo.</strong> Este proyecto —"El Álbum que Nunca Existió"— es un ejercicio académico realizado en el marco de la asignatura IA Generativa (UOC, 2026). Todo el contenido generado (letras, audio, imágenes, retratos especulativos) tiene uso exclusivamente académico y no tiene fines comerciales. Los retratos de la banda envejecida son representaciones especulativas generadas con IA y no representan el aspecto real de los artistas citados. El proyecto rinde homenaje a la figura artística de Kurt Cobain y Nirvana desde el respeto y la investigación musicológica. Nirvana, Kurt Cobain, Krist Novoselic y Dave Grohl son marcas, nombres e identidades protegidas por sus respectivos titulares de derechos.
+  </div>
+</section>
+
+<!-- FIN — PORTADA + NAV -->
+<section id="fin">
+    <div class="cover-album reveal">
+        <img src="portada-album.jpg"
+             alt="El Álbum que Nunca Existió"
+             style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1);">
+        <p class="cover-label">Portada del álbum · Generado con Leonardo</p>
+    </div>
+
+  <div class="nav-btns reveal">
+    <a href="index.html" class="nav-btn">← I · La Historia</a>
+    <a href="parte2-musica.html" class="nav-btn">← II · La Música</a>
+    <a href="parte3-legado.html" class="nav-btn primary" style="opacity:.4;pointer-events:none">Fin del proyecto</a>
+  </div>
+</section>
+
+<footer>
+  <p>El Álbum que Nunca Existió · Nirvana 2026 · Arqueología Digital con IA</p>
+  <p style="margin-top:.4rem">Ejercicio académico · IA Generativa · UOC · José Rodríguez López · 2026</p>
+</footer>
+
+<script>
+/* REVEAL */
+const obs = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* GLITCH hero */
+const h1=document.querySelector('.hero-h1');
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*8, y=(e.clientY/window.innerHeight-.5)*4;
+  h1.style.textShadow=`${5+x}px ${5+y}px 0 var(--blood),${-2-x*.4}px ${-2-y*.4}px 0 var(--ash)`;
+});
+
+/* LIGHTBOX */
+function openLightbox(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLightbox(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){document.querySelectorAll('.lightbox.open').forEach(l=>{ l.classList.remove('open'); document.body.style.overflow=''; });}});
+document.querySelectorAll('.lightbox').forEach(lb=>{
+  lb.addEventListener('click',e=>{ if(e.target===lb){lb.classList.remove('open'); document.body.style.overflow='';} });
+});
+
+/* PIPELINE */
+const PIPE_DATA = [
+  { phase:'Fase 1 · Conceptualización', tool:'Gemini Deep Research', desc:'Análisis del estilo lírico de Cobain, sus influencias musicales, entrevistas y proceso compositivo. Gemini genera un <strong>informe de ADN creativo</strong> que actúa como brief para todas las fases siguientes. Su capacidad de Deep Research permite sintetizar información de múltiples fuentes de forma estructurada.', output:'Entregable: Informe de estilo y contexto · ADN creativo de Kurt Cobain' },
+  { phase:'Fase 2 · Composición lírica', tool:'Claude 3.5', desc:'A partir del informe de ADN, se generan las tres letras inéditas. El prompt incluye instrucciones detalladas de tono, estructura métrica e imágenes poéticas. Claude 3.5 se usa para el <strong>refinamiento y coherencia lírica</strong> entre canciones; GPT-4 para los borradores iniciales.', output:'Entregable: Libreto de canciones (3 letras definitivas con anotaciones)' },
+  { phase:'Fase 3 · Producción de audio', tool:'Suno:', desc:'<strong>Suno</strong> genera variantes rápidas (hasta 10 por canción) para testear dirección sonora. Produce las versiones definitivas con mayor control sobre estilo vocal, instrumentación y mezcla. Cada prompt especifica BPM, instrumentación, referencia estilística y registro emocional.', output:'Entregable: 3 pistas máster + texturas atmosféricas de fondo' },
+  { phase:'Fase 4 · Arte visual', tool:'Leonardo', desc:'Generación de la portada del álbum, los <strong>tres retratos de age progression</strong> de la banda y material gráfico complementario. Los prompts combinan referencias estéticas grunge, la iconografía de Nirvana y parámetros de envejecimiento facial realista.', output:'Entregable: Portada HD + 3 retratos banda 2026 + galería complementaria' },
+  { phase:'Output final', tool:'La web · HTML5 + CSS3', desc:'Todo el material converge en esta <strong>experiencia web de scrollytelling</strong>. La arquitectura en tres partes (Historia, Música, Legado) permite al usuario recorrer el proyecto de forma narrativa y lineal. Programada en HTML5/CSS3 puro, sin frameworks pesados.', output:'Entregable: URL pública · Proyecto académico completo · PAC3' },
+];
+
+function togglePipe(i) {
+  const detail = document.getElementById('pipe-detail');
+  const nodes  = document.querySelectorAll('.pipe-node');
+  const d = PIPE_DATA[i];
+  const wasActive = nodes[i].classList.contains('active');
+  nodes.forEach(n=>n.classList.remove('active'));
+  if (wasActive) { detail.classList.remove('open'); return; }
+  nodes[i].classList.add('active');
+  document.getElementById('pd-phase').textContent = d.phase;
+  document.getElementById('pd-tool').textContent  = d.tool;
+  document.getElementById('pd-desc').innerHTML    = d.desc;
+  document.getElementById('pd-output').textContent= d.output;
+  detail.classList.add('open');
+  detail.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

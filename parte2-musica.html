@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Las Tres Canciones — El Álbum que Nunca Existió</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@200;400;700&family=Permanent+Marker&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:    #0a0a08;
+      --paper:  #f0ebe0;
+      --rust:   #8b3a1a;
+      --acid:   #c8d400;
+      --ash:    #3a3a35;
+      --smudge: #1e1e18;
+      --blood:  #5c0a0a;
+      --muted:  rgba(240,235,224,0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink); color: var(--paper);
+      font-family: 'Special Elite', cursive;
+      overflow-x: hidden; cursor: crosshair;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      opacity: 0.18; mix-blend-mode: multiply;
+    }
+
+    /* NAV */
+    nav.topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,8,0.97), transparent);
+    }
+    .nav-logo { font-family: 'Permanent Marker', cursive; font-size: 1.1rem; color: var(--paper); text-decoration: none; text-shadow: 2px 2px 0 var(--blood); }
+    .nav-parts { display: flex; gap: 2rem; list-style: none; }
+    .nav-parts a { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .62rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.38); text-decoration: none; transition: color .2s; }
+    .nav-parts a:hover, .nav-parts a.active { color: var(--acid); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+    .hero-bg-line { font-family: 'Permanent Marker', cursive; font-size: clamp(5rem,16vw,12rem); line-height: .88; color: transparent; white-space: nowrap; -webkit-text-stroke: 1px rgba(240,235,224,.03); animation: bgDrift 55s linear infinite; }
+    .hero-bg-line:nth-child(2) { animation-direction: reverse; animation-duration: 70s; -webkit-text-stroke-color: rgba(139,58,26,.05); }
+    @keyframes bgDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+    .hero-kicker { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .7em; text-transform: uppercase; color: var(--rust); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp .8s .3s forwards; }
+    .hero-h1 { font-family: 'Permanent Marker', cursive; font-size: clamp(2.8rem,10vw,8rem); line-height: .88; color: var(--paper); text-shadow: 5px 5px 0 var(--blood), -2px -2px 0 var(--ash); opacity: 0; animation: glitchIn .9s .6s forwards; }
+    .hero-h1 em { display: block; font-style: normal; color: var(--rust); font-size: .52em; }
+    .hero-sub { max-width: 560px; margin: 2rem auto 0; font-size: clamp(.88rem,1.8vw,1.05rem); line-height: 1.9; color: var(--muted); opacity: 0; animation: fadeUp .8s 1.2s forwards; }
+    .hero-sub strong { color: var(--acid); }
+    .hero-badge { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2.5rem; padding: .7rem 1.4rem; border: 1px solid rgba(200,212,0,.25); font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .6rem; letter-spacing: .35em; text-transform: uppercase; color: var(--acid); opacity: 0; animation: fadeUp .8s 1.7s forwards; }
+    .hero-badge::before { content: '⚠'; font-size: .75rem; }
+    .scroll-cue { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .4rem; opacity: 0; animation: fadeUp .8s 2.2s forwards; z-index: 2; }
+    .scroll-cue span { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.22); }
+    .scroll-line { width: 1px; height: 52px; background: linear-gradient(to bottom, var(--rust), transparent); animation: pulse 2s ease-in-out infinite; }
+
+    /* ADN SECTION */
+    #adn { background: var(--smudge); padding: 6rem clamp(1.5rem,6vw,7rem); }
+    .adn-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    @media (max-width:760px) { .adn-inner { grid-template-columns: 1fr; gap: 3rem; } }
+    .sec-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .62rem; letter-spacing: .6em; text-transform: uppercase; color: var(--acid); margin-bottom: .8rem; }
+    .sec-title { font-family: 'Permanent Marker', cursive; font-size: clamp(2rem,5vw,3.6rem); line-height: .95; color: var(--paper); margin-bottom: 2rem; }
+    .prose p { font-size: clamp(.86rem,1.5vw,1rem); line-height: 1.95; color: var(--muted); margin-bottom: 1.3rem; }
+    .prose p strong { color: var(--paper); }
+    .pull-quote { border-left: 3px solid var(--rust); padding-left: 1.5rem; margin: 2rem 0; font-family: 'Permanent Marker', cursive; font-size: clamp(1rem,2.5vw,1.3rem); color: var(--paper); line-height: 1.5; }
+
+    /* Pipeline */
+    .pipeline { display: flex; flex-direction: column; }
+    .pipe-step { display: flex; align-items: stretch; gap: 0; position: relative; }
+    .pipe-step::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: -1px; width: 1px; background: rgba(139,58,26,.3); }
+    .pipe-step:last-child::before { display: none; }
+    .pipe-icon { width: 42px; height: 42px; flex-shrink: 0; border: 1px solid rgba(139,58,26,.5); display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--rust); margin-top: 1px; background: var(--ink); position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-weight: 700; }
+    .pipe-body { padding: 0 0 2rem 1.2rem; }
+    .pipe-tool { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .4em; text-transform: uppercase; color: var(--acid); margin-bottom: .2rem; }
+    .pipe-desc { font-family: 'Special Elite', cursive; font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* SONGS LAYOUT */
+    #songs { background: var(--ink); display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; position: relative; }
+    @media (max-width:900px) { #songs { grid-template-columns: 1fr; } }
+
+    /* Panel izquierdo sticky */
+    .songs-left { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 3rem 2.5rem; border-right: 1px solid rgba(240,235,224,.06); background: var(--smudge); overflow: hidden; }
+    @media (max-width:900px) { .songs-left { display: none; } }
+    .songs-left-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .6em; text-transform: uppercase; color: var(--rust); margin-bottom: 1.5rem; }
+    .songs-left-title { font-family: 'Permanent Marker', cursive; font-size: clamp(1.4rem,2.5vw,2rem); line-height: 1; color: var(--paper); margin-bottom: 2rem; text-shadow: 3px 3px 0 var(--blood); }
+
+    /* mini nav izquierdo */
+    .song-nav { display: flex; flex-direction: column; }
+    .song-nav-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(240,235,224,.05); cursor: pointer; position: relative; transition: all .3s; }
+    .song-nav-item.active .sni-num { color: var(--acid); }
+    .song-nav-item.active .sni-title { color: var(--paper); }
+    .song-nav-item.active .sni-bar { width: 24px; background: var(--rust); }
+    .sni-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.4rem; color: rgba(240,235,224,.1); min-width: 2rem; transition: color .3s; }
+    .sni-style { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .52rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.3); margin-bottom: .2rem; }
+    .sni-title { font-family: 'Permanent Marker', cursive; font-size: .9rem; color: rgba(240,235,224,.38); transition: color .3s; }
+    .sni-bar { width: 0; height: 2px; background: transparent; transition: width .4s, background .3s; position: absolute; bottom: 0; left: 0; }
+
+    /* Now playing en panel izq */
+    .left-now-playing { margin-top: 2.5rem; padding: 1.2rem; border: 1px solid rgba(240,235,224,.07); background: var(--ink); }
+    .lnp-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .52rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.25); margin-bottom: .5rem; }
+    .lnp-title { font-family: 'Permanent Marker', cursive; font-size: .95rem; color: var(--paper); }
+    .lnp-waveform { display: flex; align-items: center; gap: 2px; height: 20px; margin-top: .6rem; }
+    .lnp-bar { flex: 1; background: rgba(240,235,224,.1); border-radius: 1px; }
+    .lnp-bar.active { background: var(--rust); animation: waveAnim .7s ease-in-out infinite; }
+    .lnp-bar.active:nth-child(2n) { animation-delay: .1s; }
+    .lnp-bar.active:nth-child(3n) { animation-delay: .22s; }
+    .lnp-bar.active:nth-child(5n) { animation-delay: .35s; }
+
+    /* Panel derecho */
+    .songs-right { padding: 0; }
+
+    /* Cada bloque de canción */
+    .song-block { min-height: 100vh; padding: 5rem clamp(1.5rem,5vw,4rem); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid rgba(240,235,224,.05); opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+    .song-block.visible { opacity: 1; transform: none; }
+    .song-block:nth-child(1) { background: linear-gradient(135deg, rgba(139,58,26,.08) 0%, transparent 60%); }
+    .song-block:nth-child(2) { background: linear-gradient(135deg, rgba(42,74,58,.08) 0%, transparent 60%); }
+    .song-block:nth-child(3) { background: linear-gradient(135deg, rgba(26,42,74,.1) 0%, transparent 60%); }
+    .sb-bg-num { position: absolute; right: -1rem; top: 50%; transform: translateY(-50%); font-family: 'Permanent Marker', cursive; font-size: clamp(8rem,20vw,16rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(240,235,224,.03); pointer-events: none; user-select: none; }
+
+    .sb-kicker { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .6rem; letter-spacing: .6em; text-transform: uppercase; margin-bottom: .6rem; }
+    .sb-kicker.c1 { color: #c06030; }
+    .sb-kicker.c2 { color: #6aad8a; }
+    .sb-kicker.c3 { color: #6a9acd; }
+    .sb-title { font-family: 'Permanent Marker', cursive; font-size: clamp(2.2rem,6vw,4.5rem); line-height: .9; color: var(--paper); margin-bottom: .5rem; text-shadow: 4px 4px 0 var(--blood); }
+    .sb-subtitle { font-family: 'Special Elite', cursive; font-size: clamp(.82rem,1.5vw,.92rem); color: rgba(240,235,224,.35); font-style: italic; margin-bottom: 2.5rem; max-width: 600px; }
+
+    /* PLAYER */
+    .player { background: var(--smudge); border: 1px solid rgba(240,235,224,.07); padding: 1.8rem 2rem; position: relative; max-width: 660px; transition: border-color .3s; }
+    .player.playing { border-color: var(--rust); }
+    .player::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 24px 24px 0; border-color: transparent var(--ink) transparent transparent; }
+    .p-waveform { display: flex; align-items: center; gap: 3px; height: 36px; margin-bottom: 1.3rem; }
+    .p-wave-bar { flex: 1; background: rgba(240,235,224,.1); border-radius: 1px; transition: background .25s; }
+    .player.playing .p-wave-bar { background: var(--rust); animation: waveAnim .7s ease-in-out infinite; }
+    .player.playing .p-wave-bar:nth-child(2n) { animation-delay: .1s; }
+    .player.playing .p-wave-bar:nth-child(3n) { animation-delay: .22s; }
+    .player.playing .p-wave-bar:nth-child(5n) { animation-delay: .35s; }
+    .player.playing .p-wave-bar:nth-child(7n) { animation-delay: .18s; }
+    @keyframes waveAnim { 0%,100%{transform:scaleY(.35);}50%{transform:scaleY(1.2);} }
+    audio { display: none; }
+    .p-track { width: 100%; height: 3px; background: rgba(240,235,224,.08); cursor: pointer; margin-bottom: .4rem; position: relative; }
+    .p-fill { height: 100%; background: var(--rust); width: 0%; transition: width .1s linear; position: relative; }
+    .p-fill::after { content: ''; position: absolute; right: -5px; top: -3.5px; width: 10px; height: 10px; background: var(--paper); border-radius: 50%; opacity: 0; transition: opacity .2s; }
+    .p-track:hover .p-fill::after { opacity: 1; }
+    .p-times { display: flex; justify-content: space-between; font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .08em; color: rgba(240,235,224,.28); margin-bottom: 1.2rem; }
+    .p-controls { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+    .btn-play { width: 46px; height: 46px; flex-shrink: 0; border: 1.5px solid var(--rust); background: transparent; color: var(--paper); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, transform .15s; }
+    .btn-play:hover { background: var(--rust); transform: scale(1.06); }
+    .btn-play svg { width: 16px; height: 16px; fill: currentColor; }
+    .vol-row { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 100px; }
+    .vol-icon { font-size: .7rem; color: rgba(240,235,224,.28); }
+    input[type="range"].vol { -webkit-appearance: none; flex: 1; height: 2px; background: rgba(240,235,224,.1); outline: none; cursor: pointer; }
+    input[type="range"].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; background: var(--paper); border-radius: 50%; }
+    .btn-load { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(240,235,224,.3); border: 1px solid rgba(240,235,224,.1); background: transparent; padding: .5rem .9rem; cursor: pointer; transition: color .2s, border-color .2s; white-space: nowrap; }
+    .btn-load:hover { color: var(--acid); border-color: rgba(200,212,0,.35); }
+
+    /* Descripción */
+    .sb-desc { margin-top: 2rem; max-width: 660px; font-size: clamp(.86rem,1.5vw,.98rem); line-height: 1.9; color: var(--muted); }
+    .sb-desc strong { color: var(--paper); }
+
+    /* Ficha técnica */
+    .ficha { margin-top: 2rem; max-width: 660px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(240,235,224,.05); }
+    @media (max-width:600px) { .ficha { grid-template-columns: 1fr; } }
+    .ficha-item { background: var(--smudge); padding: 1rem 1.3rem; }
+    .ficha-key { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .52rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.28); margin-bottom: .3rem; }
+    .ficha-val { font-family: 'Special Elite', cursive; font-size: .85rem; color: var(--paper); line-height: 1.5; }
+
+    /* Prompt trigger */
+    .prompt-trigger { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.8rem; cursor: pointer; font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(240,235,224,.3); border-bottom: 1px dashed rgba(240,235,224,.15); padding-bottom: .2rem; transition: color .2s, border-color .2s; }
+    .prompt-trigger:hover { color: var(--acid); border-color: rgba(200,212,0,.4); }
+    .prompt-trigger::before { content: '⟨/⟩'; font-size: .7rem; }
+
+    /* Prompt panel flotante */
+    .prompt-panel { display: none; position: fixed; z-index: 500; max-width: 480px; width: 90vw; background: var(--smudge); border: 1px solid rgba(139,58,26,.6); padding: 2rem; box-shadow: 0 24px 70px rgba(0,0,0,.75); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .prompt-panel.open { display: block; }
+    .pp-close { position: absolute; top: .8rem; right: 1rem; background: none; border: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; transition: color .2s; line-height: 1; }
+    .pp-close:hover { color: var(--paper); }
+    .pp-label { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .55rem; letter-spacing: .5em; text-transform: uppercase; color: var(--acid); margin-bottom: 1.2rem; }
+    .pp-tool { font-family: 'Oswald', sans-serif; font-weight: 400; font-size: .78rem; color: var(--rust); margin-bottom: .5rem; margin-top: .8rem; }
+    .pp-prompt { font-family: 'Special Elite', cursive; font-size: .82rem; color: var(--muted); line-height: 1.7; border-left: 2px solid rgba(139,58,26,.4); padding-left: 1rem; }
+    .pp-note { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; color: rgba(240,235,224,.25); line-height: 1.6; border-top: 1px solid rgba(240,235,224,.06); padding-top: .8rem; margin-top: 1rem; }
+
+    /* ÉTICA */
+    #etica { background: var(--blood); padding: 5rem clamp(1.5rem,6vw,7rem); position: relative; overflow: hidden; }
+    #etica::before { content: '⚠'; position: absolute; right: 3%; top: 50%; transform: translateY(-50%); font-size: clamp(8rem,18vw,14rem); color: rgba(240,235,224,.03); pointer-events: none; }
+    .etica-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 2; }
+    .etica-inner .sec-label { color: rgba(240,235,224,.5); }
+    .etica-inner .sec-title { margin-bottom: 1.5rem; font-size: clamp(1.8rem,4vw,3rem); }
+    .etica-inner p { font-size: clamp(.86rem,1.5vw,1rem); line-height: 1.95; color: rgba(240,235,224,.65); margin-bottom: 1.2rem; }
+    .etica-inner p strong { color: var(--paper); }
+    .etica-disclaimer { margin-top: 2.5rem; padding: 1.5rem 2rem; border: 1px solid rgba(240,235,224,.2); background: rgba(0,0,0,.3); font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .05em; line-height: 1.8; color: rgba(240,235,224,.5); }
+    .etica-disclaimer strong { color: rgba(240,235,224,.85); }
+
+    /* CLOSER */
+    #closer { background: var(--ink); padding: 7rem clamp(1.5rem,6vw,7rem); text-align: center; position: relative; overflow: hidden; }
+    #closer::before { content: 'NIRVANA'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: 'Permanent Marker', cursive; font-size: clamp(5rem,18vw,15rem); color: transparent; -webkit-text-stroke: 1px rgba(240,235,224,.02); white-space: nowrap; pointer-events: none; }
+    .nav-btns { position: relative; z-index: 2; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .nav-btn { display: inline-flex; align-items: center; gap: .8rem; padding: 1rem 2.5rem; border: 1px solid rgba(240,235,224,.14); background: transparent; font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .68rem; letter-spacing: .5em; text-transform: uppercase; color: var(--paper); text-decoration: none; transition: background .25s, border-color .25s; }
+    .nav-btn:hover { background: var(--rust); border-color: var(--rust); }
+    .nav-btn.primary { border-color: var(--rust); }
+
+    /* FOOTER */
+    footer { background: var(--smudge); text-align: center; padding: 2.5rem; border-top: 1px solid rgba(240,235,224,.05); }
+    footer p { font-family: 'Oswald', sans-serif; font-weight: 200; font-size: .58rem; letter-spacing: .5em; text-transform: uppercase; color: rgba(240,235,224,.18); }
+
+    /* REVEAL / ANIM */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;} }
+    @keyframes glitchIn { 0%{opacity:0;transform:skewX(-6deg) translateX(-12px);}30%{opacity:1;transform:skewX(2deg) translateX(4px);}60%{transform:skewX(-1deg) translateX(-2px);}100%{opacity:1;transform:none;} }
+    @keyframes pulse { 0%,100%{opacity:.3;}50%{opacity:1;} }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="nav-logo" href="#">Kurt Cobain</a>
+  <ul class="nav-parts">
+    <li><a href="index.html">I · Historia</a></li>
+    <li><a href="parte2-musica.html" class="active">II · Música</a></li>
+    <li><a href="parte3-legado.html">III · Legado</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-line">EL ÁLBUM QUE NUNCA EXISTIÓ&nbsp;&nbsp;&nbsp;EL ÁLBUM QUE NUNCA EXISTIÓ&nbsp;&nbsp;&nbsp;</div>
+    <div class="hero-bg-line">NIRVANA 2026&nbsp;&nbsp;&nbsp;ARQUEOLOGÍA DIGITAL&nbsp;&nbsp;&nbsp;NIRVANA 2026&nbsp;&nbsp;&nbsp;ARQUEOLOGÍA DIGITAL&nbsp;&nbsp;&nbsp;</div>
+    <div class="hero-bg-line">EL ÁLBUM QUE NUNCA EXISTIÓ&nbsp;&nbsp;&nbsp;EL ÁLBUM QUE NUNCA EXISTIÓ&nbsp;&nbsp;&nbsp;</div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-kicker">Parte II · Arqueología Digital</p>
+    <h1 class="hero-h1">El Álbum que<br/><em>Nunca Existió</em></h1>
+    <p class="hero-sub">Tres canciones generadas con <strong>inteligencia artificial</strong> entrenada en el ADN creativo de Kurt Cobain. Lo que Nirvana podría haber sido en 2026.</p>
+    <span class="hero-badge">Contenido generado con IA · Uso académico exclusivo</span>
+  </div>
+  <div class="scroll-cue"><span>Descubre</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ADN CREATIVO -->
+<section id="adn">
+  <div class="adn-inner">
+    <div class="prose reveal">
+      <p class="sec-label">El proceso</p>
+      <h2 class="sec-title">Cómo se entrenó<br/>la IA</h2>
+      <p>Para aproximar la inteligencia artificial al universo creativo de Cobain se le proporcionó un corpus seleccionado: letras de <strong>Bleach, Nevermind e In Utero</strong>, fragmentos de diarios y cartas personales, y las influencias declaradas del artista —The Pixies, Neil Young, Lead Belly—.</p>
+      <p>El objetivo no era imitar una canción existente sino extraer su <strong>ADN creativo</strong>: la métrica fragmentada, el contraste silencio-explosión, el uso de imágenes cotidianas cargadas de angustia. La IA puede replicar la forma; la disrupción intencionada que hacía a Cobain único queda fuera de su alcance.</p>
+      <blockquote class="pull-quote">"Queríamos capturar el estilo, no reproducir la canción."</blockquote>
+      <p>Cada pista parte de un prompt detallado que especifica etapa sonora, registro emocional, estructura armónica y referencias de producción. El resultado se procesó en Adobe Audition para añadir imperfecciones analógicas —acople de guitarra, ruido de cinta— que la IA no genera de forma natural.</p>
+    </div>
+    <div class="reveal" style="transition-delay:.2s">
+      <p class="sec-label">Pipeline IA</p>
+      <div class="pipeline">
+        <div class="pipe-step"><div class="pipe-icon">G</div><div class="pipe-body"><p class="pipe-tool">Gemini · Deep Research</p><p class="pipe-desc">Análisis del estilo lírico, influencias y proceso compositivo. Generación del informe de ADN creativo.</p></div></div>
+        <div class="pipe-step"><div class="pipe-icon">C</div><div class="pipe-body"><p class="pipe-tool">Claude 3.5 / GPT-4 · Letras</p><p class="pipe-desc">Composición de las tres letras inéditas desde el ADN extraído. Estructura estrofa-estribillo con imágenes de decadencia cotidiana.</p></div></div>
+        <div class="pipe-step"><div class="pipe-icon">U</div><div class="pipe-body"><p class="pipe-tool">Udio / Suno · Audio</p><p class="pipe-desc">Prototipado rápido (Suno) y producción definitiva (Udio). Parámetros de distorsión, tempo y estilo vocal diferenciados por pista.</p></div></div>
+        <div class="pipe-step"><div class="pipe-icon">M</div><div class="pipe-body"><p class="pipe-tool">Leonardo · Arte visual</p><p class="pipe-desc">Portadas individuales de cada canción y retratos especulativos de la banda en 2026.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONGS — sticky left + scroll right -->
+<div id="songs">
+
+  <!-- PANEL IZQUIERDO STICKY -->
+  <aside class="songs-left">
+    <p class="songs-left-label">Parte II · Las tres canciones</p>
+    <h2 class="songs-left-title">El Álbum<br/>que Nunca<br/>Existió</h2>
+    <nav class="song-nav">
+      <div class="song-nav-item active" data-song="1" onclick="scrollToSong(1)">
+        <span class="sni-num">01</span>
+        <div><p class="sni-style">Grunge · Bleach 1989</p><p class="sni-title">Echoes of Aberdeen</p></div>
+        <div class="sni-bar"></div>
+      </div>
+      <div class="song-nav-item" data-song="2" onclick="scrollToSong(2)">
+        <span class="sni-num">02</span>
+        <div><p class="sni-style">Acústica · Unplugged</p><p class="sni-title">Lullaby for 1994</p></div>
+        <div class="sni-bar"></div>
+      </div>
+      <div class="song-nav-item" data-song="3" onclick="scrollToSong(3)">
+        <span class="sni-num">03</span>
+        <div><p class="sni-style">Experimental · 2026</p><p class="sni-title">Ucronía 2026</p></div>
+        <div class="sni-bar"></div>
+      </div>
+    </nav>
+    <div class="left-now-playing">
+      <p class="lnp-label">Reproduciendo</p>
+      <p class="lnp-title" id="lnp-title">— Sin reproducir —</p>
+      <div class="lnp-waveform" id="lnp-wf"></div>
+    </div>
+  </aside>
+
+  <!-- PANEL DERECHO SCROLL -->
+  <div class="songs-right">
+
+    <!-- CANCIÓN 01 -->
+    <article class="song-block" id="song-block-1" data-song="1">
+      <span class="sb-bg-num">01</span>
+      <p class="sb-kicker c1">Canción 01 · Grunge Crudo · Referencia: Bleach 1989</p>
+      <h2 class="sb-title">Echoes of<br/>Aberdeen</h2>
+      <p class="sb-subtitle">Lo que Nirvana habría podido grabar si Bleach hubiera tenido una secuela en 2026</p>
+      <div class="player" id="card-1">
+          <div class="p-waveform" id="wf-1"></div>
+          <audio id="audio-1" src="audio/Echoes of Aberdeen.mp3" preload="metadata"></audio>
+          <div class="p-track" id="pt-1"><div class="p-fill" id="pf-1"></div></div>
+          <div class="p-times"><span id="tc-1">0:00</span><span id="td-1">0:00</span></div>
+          <div class="p-controls">
+              <button class="btn-play" id="btn-1"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></button>
+              <div class="vol-row"><span class="vol-icon">♪</span><input type="range" class="vol" id="vol-1" min="0" max="1" step=".05" value=".8" /></div>
+              <label><button class="btn-load" onclick="this.closest('label').querySelector('input').click()"></button><input type="file" accept="audio/*" style="display:none" data-player="1" /></label>
+          </div>
+      </div>
+      <p class="sb-desc">Distorsión de alta ganancia, batería agresiva y una voz que grita desde las entrañas de Aberdeen. <strong>Echoes of Aberdeen</strong> recrea la crudeza del primer álbum: producción lo-fi, estructura punk de dos minutos y medio, sin concesiones melódicas. La IA fue entrenada con Blew, School y Floyd the Barber para capturar ese peso primitivo.</p>
+      <div class="ficha">
+        <div class="ficha-item"><p class="ficha-key">Etapa de referencia</p><p class="ficha-val">Bleach (1989) · Sub Pop Records</p></div>
+        <div class="ficha-item"><p class="ficha-key">Herramienta de audio</p><p class="ficha-val">Suno · grunge, distorsión alta</p></div>
+        <div class="ficha-item"><p class="ficha-key">Letras generadas con</p><p class="ficha-val">Claude 3.5 · resignación irónica</p></div>
+        <div class="ficha-item"><p class="ficha-key">Post-producción</p><p class="ficha-val">Suno · ruido cinta + acople</p></div>
+      </div>
+      <span class="prompt-trigger" onclick="openPrompt('p1')">Ver prompts utilizados en esta canción</span>
+    </article>
+
+    <!-- CANCIÓN 02 -->
+    <article class="song-block" id="song-block-2" data-song="2">
+        <span class="sb-bg-num">02</span>
+        <p class="sb-kicker c2">Canción 02 · Grunge melódico · Referencia: Nevermind / In Utero</p>
+        <h2 class="sb-title">Lullaby for<br />1994</h2>
+        <p class="sb-subtitle">La canción que Kurt no llegó a grabar en el estudio</p>
+        <div class="player" id="card-2">
+            <div class="p-waveform" id="wf-2"></div>
+            <audio id="audio-2" src="audio/Llullaby for 1994.mp3" preload="metadata"></audio>
+            <div class="p-track" id="pt-2"><div class="p-fill" id="pf-2"></div></div>
+            <div class="p-times"><span id="tc-2">0:00</span><span id="td-2">0:00</span></div>
+            <div class="p-controls">
+                <button class="btn-play" id="btn-2"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></button>
+                <div class="vol-row"><span class="vol-icon">♪</span><input type="range" class="vol" id="vol-2" min="0" max="1" step=".05" value=".8" /></div>
+                <label><button class="btn-load" onclick="this.closest('label').querySelector('input').click()"></button><input type="file" accept="audio/*" style="display:none" data-player="2" /></label>
+            </div>
+        </div>
+        <p class="sb-desc">Inspirada en la dualidad de <em>In Utero</em>, <strong>Lullaby for 1994</strong> captura el equilibrio entre la melodía pop y la abrasión grunge. Guitarras eléctricas con chorus, un bajo pesado y una letra que oscila entre la ternura clínica y el abismo emocional. La IA fue entrenada con patrones de <em>All Apologies</em> y <em>Dumb</em>, buscando esa "canción de cuna" distorsionada que Cobain perfeccionó antes de su final.</p>
+        <div class="ficha">
+            <div class="ficha-item"><p class="ficha-key">Etapa de referencia</p><p class="ficha-val">Especulativa · Post-1994 / 2026</p></div>
+            <div class="ficha-item"><p class="ficha-key">Herramienta de audio</p><p class="ficha-val">Suno · alt-rock experimental + sintetizador</p></div>
+            <div class="ficha-item"><p class="ficha-key">Letras generadas con</p><p class="ficha-val">Claude 3.5 · ironía madura, post-fama</p></div>
+            <div class="ficha-item"><p class="ficha-key">Limitación IA detectada</p><p class="ficha-val">Sin datos post-1994: proyección estadística, no disrupción real</p></div>
+        </div>
+        <span class="prompt-trigger" onclick="openPrompt('p2')">Ver prompts utilizados en esta canción</span>
+    </article>
+
+    <!-- CANCIÓN 03 -->
+    <article class="song-block" id="song-block-3" data-song="3">
+        <span class="sb-bg-num">03</span>
+        <p class="sb-kicker c3">Canción 03 · Experimental · Ucronía — Nirvana en 2026</p>
+        <h2 class="sb-title">Ucronía<br />2026</h2>
+        <p class="sb-subtitle">¿Cómo habría evolucionado Nirvana si Cobain hubiera cumplido 57 años?</p>
+        <div class="player" id="card-3">
+            <div class="p-waveform" id="wf-3"></div>
+            <audio id="audio-3" src="audio/Ucronia 2026.mp3" preload="metadata"></audio>
+            <div class="p-track" id="pt-3"><div class="p-fill" id="pf-3"></div></div>
+            <div class="p-times"><span id="tc-3">0:00</span><span id="td-3">0:00</span></div>
+            <div class="p-controls">
+                <button class="btn-play" id="btn-3"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></button>
+                <div class="vol-row"><span class="vol-icon">♪</span><input type="range" class="vol" id="vol-3" min="0" max="1" step=".05" value=".8" /></div>
+                <label><button class="btn-load" onclick="this.closest('label').querySelector('input').click()">[ Cargar audio ]</button><input type="file" accept="audio/*" style="display:none" data-player="3" /></label>
+            </div>
+        </div>
+        <p class="sb-desc">La propuesta más especulativa del proyecto. <strong>Ucronía 2026</strong> imagina a un Kurt maduro, de 57 años, que ha abrazado el minimalismo folk y el silencio. Basada en la evolución melancólica del <em>MTV Unplugged</em>, presenta guitarras acústicas desnudas, violonchelo y una voz rasgada por el tiempo. Es el sonido de alguien que, en lugar de arder, eligió observar cómo fluye el río.</p>
+        <div class="ficha">
+            <div class="ficha-item"><p class="ficha-key">Etapa de referencia</p><p class="ficha-val">MTV Unplugged in New York (1993)</p></div>
+            <div class="ficha-item"><p class="ficha-key">Herramienta de audio</p><p class="ficha-val">Suno · folk acústico + violonchelo</p></div>
+            <div class="ficha-item"><p class="ficha-key">Letras generadas con</p><p class="ficha-val">GPT-4 · vulnerabilidad, fragmentación</p></div>
+            <div class="ficha-item"><p class="ficha-key">Post-producción</p><p class="ficha-val">Suno · Stems + reverb sala pequeña</p></div>
+        </div>
+        <span class="prompt-trigger" onclick="openPrompt('p3')">Ver prompts utilizados en esta canción</span>
+    </article>
+
+  </div>
+</div>
+
+<!-- ÉTICA -->
+<section id="etica">
+  <div class="etica-inner reveal">
+    <p class="sec-label">Reflexión ética</p>
+    <h2 class="sec-title">El consentimiento<br/>que nadie pudo dar</h2>
+    <p>Kurt Cobain murió en 1994, cuando la IA generativa era ciencia ficción. No dejó instrucciones sobre el uso de su identidad artística en algoritmos y <strong>el vacío legal de 1994 sigue sin cerrarse</strong>.</p>
+    <p>Este proyecto plantea una pregunta sin respuesta fácil: al alimentar a una IA con el ADN creativo de un artista fallecido, ¿estamos rindiendo homenaje a su obra o <strong>forzando una evolución que él nunca habría querido</strong>? La IA puede simular el pensamiento, pero no puede experimentar el dolor que lo generaba.</p>
+    <p>La línea entre homenaje, inspiración y apropiación indebida es difusa. Este ejercicio de arqueología digital se sitúa conscientemente en esa zona de tensión, sin pretender resolverla.</p>
+    <div class="etica-disclaimer"><strong>Aviso legal y ético.</strong> Este proyecto es un ejercicio académico sobre las capacidades de la IA generativa aplicada a la creación musical. Todo el contenido generado —letras, audio, imágenes— es de uso exclusivamente académico y no tiene fines comerciales. Las canciones generadas no representan la obra real del artista ni están avaladas por sus herederos. Proyecto realizado en el marco de la asignatura IA Generativa · UOC · 2026.</div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="closer">
+  <div class="nav-btns reveal">
+    <a href="index.html" class="nav-btn">← Parte I · La Historia</a>
+    <a href="parte3-legado.html" class="nav-btn primary">Parte III · El Legado →</a>
+  </div>
+</section>
+
+<footer>
+  <p>El Álbum que Nunca Existió · Parte II · Ejercicio académico IA Generativa · UOC · 2026</p>
+</footer>
+
+<!-- PANELES FLOTANTES DE PROMPTS -->
+<div class="prompt-panel" id="p1">
+  <button class="pp-close" onclick="closePrompt('p1')">✕</button>
+  <p class="pp-label">Prompts · Echoes of Aberdeen</p>
+  <p class="pp-tool">Claude 3.5 — Generación de letra</p>
+  <p class="pp-prompt">"Escribe una letra en primera persona, estructura estrofa-estribillo-estrofa. Imágenes de decadencia cotidiana en entorno industrial y lluvioso. Tono de resignación irónica. No menciones el dolor directamente: insinúalo con objetos rotos y ruidos nocturnos. Rima interna irregular. Referencia estilística: Blew y School de Nirvana."</p>
+  <p class="pp-tool">Suno — Generación musical</p>
+  <p class="pp-prompt">
+      "Grunge, 90s alternative rock, heavy distorted guitars, raw energetic drums, gravelly vocals, glitchy electronic undertones, subtle AI-synthetic artifacts.
+      Prompt: 2026 version. Iconic four-chord riff slightly detuned. Aged, weary but powerful vocals. Subtle industrial glitch in chorus. Feedback-drenched guitar solo."
+  </p>
+</div>
+
+<div class="prompt-panel" id="p2">
+  <button class="pp-close" onclick="closePrompt('p2')">✕</button>
+  <p class="pp-label">Prompts · Lullaby for 1994</p>
+  <p class="pp-tool">Claude 3.5 — Generación de letra</p>
+  <p class="pp-prompt">
+      Etapa 2 (Nevermind / In Utero)
+      * Tono: Una mezcla de melancolía y rabia contenida. El lenguaje debe ser más crudo y clínico.
+      * Estética: Mtáforas anatómicas mezcladas con una estructura más melódica y rítmica.
+      * Estructura: Dinámica de 'quiet-loud' (versos calmados y estribillos explosivos).
+      * Referencia:Contradicción de 'In Bloom' o 'Heart-Shaped Box', donde la belleza de la melodía esconde una letra perturbadora.
+  </p>
+  <p class="pp-tool">Suno — Generación musical</p>
+  <p class="pp-prompt">90s Grunge, Seattle sound, loud-quiet-loud dynamics, raw grainy production, raspy emotive male vocals, melodic but distorted, fuzzy chorus, clean verse with chorus pedal effect, Steve Albini production style, heavy drums, melodic bassline.</p>
+  <p class="pp-note">Post-producción: Suno · para separación de stems y ajuste individual de guitarra y voz. Reverb de sala pequeña en Audition para simular la acústica del Sony Studios de Nueva York.</p>
+</div>
+
+<div class="prompt-panel" id="p3">
+  <button class="pp-close" onclick="closePrompt('p3')">✕</button>
+  <p class="pp-label">Prompts · Ucronía 2026</p>
+  <p class="pp-tool">Claude 3.5 — Generación de letra</p>
+  <p class="pp-prompt">
+      La pieza más compleja pues debe imaginar un futuro que no existió. Basada en la Etapa 3 (Desnudez emocional).
+      * Contexto: Kurt ha sobrevivido, estamos en una línea temporal alternativa. La letra cansada pero lúcida.
+      * Tono: Un monólogo interior despojado de ironía. Menos metáforas médicas y más conceptos sobre el tiempo, la memoria y la rendición.
+      * Referencia: El estilo de sus últimas anotaciones en los diarios: frases largas, casi espirituales, con una honestidad brutal.
+      * Estructura: No necesita un estribillo explosivo. Puede ser una estructura lineal que crece en intensidad emocional pero se mantiene acústica y minimalista.
+  </p>
+  <p class="pp-tool">Suno — Generación musical</p>
+  <p class="pp-prompt">
+      Acoustic grunge, melancholic unplugged, raw emotional vocals, cello, lo-fi tape hiss, Seattle sound.
+      Prompt: Minimalist acoustic ballad. Out-of-tune guitar and haunting cello. Whispered vocals. Includes tape recorder clicking sounds at start/end.
+  </p>
+  <p class="pp-note">Limitación documentada: la IA no puede ser disruptiva más allá de sus datos de entrenamiento. El resultado es una proyección estadística del estilo existente, no una innovación real. Esta limitación forma parte del análisis crítico del proyecto.</p>
+</div>
+
+<script>
+/* WAVEFORM bars */
+const BARS = [22,42,65,48,80,30,72,54,88,38,68,28,82,56,44,90,33,62,50,74,36,66,50,80,29,70,46,60,36,78];
+[1,2,3].forEach(n => {
+  const wf = document.getElementById('wf-'+n);
+  BARS.forEach(h => { const b=document.createElement('div'); b.className='p-wave-bar'; b.style.height=h+'%'; wf.appendChild(b); });
+});
+const lnpWf = document.getElementById('lnp-wf');
+BARS.slice(0,16).forEach(h => { const b=document.createElement('div'); b.className='lnp-bar'; b.style.height=h+'%'; lnpWf.appendChild(b); });
+
+/* PLAYERS */
+const PLAY  = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+const PAUSE = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+const NAMES = ['Echoes of Aberdeen','Lullaby for 1994','Ucronía 2026'];
+
+const players = [1,2,3].map(n => ({
+  n, audio:document.getElementById('audio-'+n), btn:document.getElementById('btn-'+n),
+  pf:document.getElementById('pf-'+n), pt:document.getElementById('pt-'+n),
+  tc:document.getElementById('tc-'+n), td:document.getElementById('td-'+n),
+  vol:document.getElementById('vol-'+n), card:document.getElementById('card-'+n), playing:false
+}));
+
+function fmt(s) { if(!isFinite(s)||isNaN(s))return'0:00'; return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+
+function stopAll(except) {
+  players.forEach(p => {
+    if (p.n!==except && p.playing) { p.audio.pause(); p.playing=false; p.btn.innerHTML=PLAY; p.card.classList.remove('playing'); }
+  });
+  if (except===0) { document.getElementById('lnp-title').textContent='— Sin reproducir —'; document.querySelectorAll('.lnp-bar').forEach(b=>b.classList.remove('active')); }
+}
+
+players.forEach(p => {
+  const fi = p.card.closest('article').querySelector('input[type="file"]');
+  fi.addEventListener('change', e => { const f=e.target.files[0]; if(!f)return; p.audio.src=URL.createObjectURL(f); p.audio.load(); });
+
+  p.btn.addEventListener('click', () => {
+    if (!p.audio.src) { alert('Carga un archivo de audio primero — haz clic en [ Cargar audio ]'); return; }
+    if (p.playing) {
+      p.audio.pause(); p.playing=false; p.btn.innerHTML=PLAY; p.card.classList.remove('playing'); stopAll(0);
+    } else {
+      stopAll(p.n); p.audio.play(); p.playing=true; p.btn.innerHTML=PAUSE; p.card.classList.add('playing');
+      document.getElementById('lnp-title').textContent=NAMES[p.n-1];
+      document.querySelectorAll('.lnp-bar').forEach(b=>b.classList.add('active'));
+      document.querySelectorAll('.song-nav-item').forEach(i=>i.classList.remove('active'));
+      document.querySelector('.song-nav-item[data-song="'+p.n+'"]').classList.add('active');
+    }
+  });
+
+  p.audio.addEventListener('timeupdate', () => {
+    if (!p.audio.duration) return;
+    p.pf.style.width=(p.audio.currentTime/p.audio.duration*100)+'%';
+    p.tc.textContent=fmt(p.audio.currentTime); p.td.textContent=fmt(p.audio.duration);
+  });
+  p.pt.addEventListener('click', e => { if(!p.audio.duration)return; const r=p.pt.getBoundingClientRect(); p.audio.currentTime=((e.clientX-r.left)/r.width)*p.audio.duration; });
+  p.audio.addEventListener('ended', () => { p.playing=false; p.btn.innerHTML=PLAY; p.card.classList.remove('playing'); p.pf.style.width='0%'; p.tc.textContent='0:00'; stopAll(0); });
+  p.vol.addEventListener('input',()=>{ p.audio.volume=parseFloat(p.vol.value); });
+  p.audio.volume=parseFloat(p.vol.value);
+});
+
+/* SCROLL: song blocks reveal + nav active */
+const songObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      const sn=e.target.dataset.song;
+      document.querySelectorAll('.song-nav-item').forEach(i=>i.classList.remove('active'));
+      const ni=document.querySelector('.song-nav-item[data-song="'+sn+'"]');
+      if(ni) ni.classList.add('active');
+    }
+  });
+}, { threshold:0.3 });
+document.querySelectorAll('.song-block').forEach(b=>songObs.observe(b));
+
+/* REVEAL general */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);} });
+}, { threshold:0.1 });
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* Scroll to song */
+function scrollToSong(n) { document.getElementById('song-block-'+n)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+/* Prompt panels */
+function openPrompt(id) { document.getElementById(id).classList.add('open'); }
+function closePrompt(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.prompt-panel.open').forEach(p=>p.classList.remove('open')); });
+
+/* Glitch hero */
+const h1=document.querySelector('.hero-h1');
+document.addEventListener('mousemove', e => {
+  const x=(e.clientX/window.innerWidth-.5)*8, y=(e.clientY/window.innerHeight-.5)*4;
+  h1.style.textShadow=`${5+x}px ${5+y}px 0 var(--blood),${-2-x*.4}px ${-2-y*.4}px 0 var(--ash)`;
+});
+</script>
+</body>
+</html>
